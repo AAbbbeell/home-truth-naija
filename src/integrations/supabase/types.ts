@@ -14,16 +14,168 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      properties: {
+        Row: {
+          agreement_fee: number | null
+          amenities: string[] | null
+          area: string | null
+          available: boolean
+          bathrooms: number
+          bedrooms: number
+          caution_fee: number | null
+          city: string
+          commission: number | null
+          created_at: string
+          description: string | null
+          electricity: string | null
+          flood_risk: string | null
+          house_type: string
+          id: string
+          images: string[] | null
+          internet: string | null
+          landlord_id: string
+          latitude: number | null
+          longitude: number | null
+          parking: boolean | null
+          price: number
+          road_condition: string | null
+          security: string | null
+          service_charge: number | null
+          state: string
+          title: string
+          updated_at: string
+          views: number
+          water_source: string | null
+        }
+        Insert: {
+          agreement_fee?: number | null
+          amenities?: string[] | null
+          area?: string | null
+          available?: boolean
+          bathrooms?: number
+          bedrooms?: number
+          caution_fee?: number | null
+          city: string
+          commission?: number | null
+          created_at?: string
+          description?: string | null
+          electricity?: string | null
+          flood_risk?: string | null
+          house_type?: string
+          id?: string
+          images?: string[] | null
+          internet?: string | null
+          landlord_id: string
+          latitude?: number | null
+          longitude?: number | null
+          parking?: boolean | null
+          price: number
+          road_condition?: string | null
+          security?: string | null
+          service_charge?: number | null
+          state: string
+          title: string
+          updated_at?: string
+          views?: number
+          water_source?: string | null
+        }
+        Update: {
+          agreement_fee?: number | null
+          amenities?: string[] | null
+          area?: string | null
+          available?: boolean
+          bathrooms?: number
+          bedrooms?: number
+          caution_fee?: number | null
+          city?: string
+          commission?: number | null
+          created_at?: string
+          description?: string | null
+          electricity?: string | null
+          flood_risk?: string | null
+          house_type?: string
+          id?: string
+          images?: string[] | null
+          internet?: string | null
+          landlord_id?: string
+          latitude?: number | null
+          longitude?: number | null
+          parking?: boolean | null
+          price?: number
+          road_condition?: string | null
+          security?: string | null
+          service_charge?: number | null
+          state?: string
+          title?: string
+          updated_at?: string
+          views?: number
+          water_source?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "tenant" | "landlord" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +302,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["tenant", "landlord", "admin"],
+    },
   },
 } as const
